@@ -19,7 +19,7 @@ python -m venv .venv
 
 For a run without visible Chrome windows, add `--headless`. Each case opens a fresh browser. Pytest writes the HTML report to `TEST_REPORTS/test_report.html` and saves a screenshot for each passed or failed case in `SCREENSHOTS`. A screenshot is taken after the test checks its result, after the page finishes loading, and after a default 1.2-second visual pause. Use `--screenshot-delay=2` for a longer pause. A failed-case image records the **actual browser state**, even when it differs from the expected result.
 
-Run only the login cases with `python -m pytest tests/test_login.py -v`. Run a quick shopping selection with `python -m pytest -m regression -v`. To inspect all case details, open `TEST_CASES/test_cases.csv`.
+Run only the login cases with `python -m pytest tests/test_login.py -v`. Run a quick shopping selection with `python -m pytest -m regression -v`. For the checker, open `TEST_CASES/test_cases_with_evidence.xlsx`: the Test Cases tab has fitted text, and the Evidence tab contains the 20 screenshots. The CSV is a plain-text copy and cannot embed images or save column widths.
 
 ## Submission note
 

@@ -8,7 +8,7 @@ Name, year/section, date, and title. Explain that SauceDemo is a practice online
 
 ## Slide 2 - What was tested
 
-Show the 20-case CSV: login 4, products 5, cart 3, checkout 3, overview 2, order 2, logout 1. Mention one positive case and one negative case. The guideline asks for 50 automated cases; say clearly that this is a smaller 20-case version if the instructor permits it.
+Show the 20-case Excel workbook: login 4, products 5, cart 3, checkout 3, overview 2, order 2, logout 1. Its Evidence tab contains the screenshots. Mention one positive case and one negative case. The guideline asks for 50 automated cases; say clearly that this is a smaller 20-case version if the instructor permits it.
 
 ## Slide 3 - How the code works
 

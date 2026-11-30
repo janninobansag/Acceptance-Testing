@@ -40,7 +40,7 @@ Expected product prices and 8% tax are based on Sauce Labs' public [inventory da
 
 ## 4. Test scenarios and test cases
 
-The 20 detailed cases are in `TEST_CASES/test_cases.csv`. Their groups are: login (4), inventory (5), cart (3), checkout information (3), overview (2), order (2), logout (1). They include positive, negative, UI, data validation, and regression examples.
+The 20 detailed cases are in `TEST_CASES/test_cases_with_evidence.xlsx`, with readable column widths and an Evidence tab containing screenshots. A plain-text CSV copy is also available. Their groups are: login (4), inventory (5), cart (3), checkout information (3), overview (2), order (2), logout (1). They include positive, negative, UI, data validation, and regression examples.
 
 ## 5. Framework architecture
 
