@@ -4,10 +4,10 @@ This student project uses Python, Selenium WebDriver, Pytest, and Page Object Mo
 
 ## Run it on Windows
 
-Open PowerShell in `SOURCE_CODE` and run:
+With the virtual environment active, open PowerShell in the project folder or `SOURCE_CODE` and run:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest --html=..\TEST_REPORTS\test_report.html --self-contained-html
+pytest -v
 ```
 
 If `.venv` does not exist yet, run these first:
@@ -17,9 +17,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-For a run without visible Chrome windows, add `--headless`. Each case opens a fresh browser. Pytest writes the HTML report to `TEST_REPORTS/test_report.html` and saves a screenshot for each passed or failed case in `SCREENSHOTS`. A screenshot is taken after the test checks its result, after the page finishes loading, and after a default 1.2-second visual pause. Use `--screenshot-delay=2` for a longer pause. A failed-case image records the **actual browser state**, even when it differs from the expected result.
+For a run without visible Chrome windows, add `--headless`. Each case opens a fresh browser. `pytest -v` automatically updates `TEST_REPORTS/test_report.html` and saves a screenshot for each passed or failed case in `SCREENSHOTS`. A screenshot is taken after the test checks its result, after the page finishes loading, and after a default 1.2-second visual pause. Use `--screenshot-delay=2` for a longer pause. A failed-case image records the **actual browser state**, even when it differs from the expected result.
 
-Run only the login cases with `python -m pytest tests/test_login.py -v`. Run a quick shopping selection with `python -m pytest -m regression -v`. For the checker, open `TEST_CASES/test_cases_with_evidence.xlsx`: the Test Cases tab has fitted text, and the Evidence tab contains the 20 screenshots. The CSV is a plain-text copy and cannot embed images or save column widths.
+The 20 test cases are in `TEST_CASES/test_cases.csv`. Its Remarks column gives the path to each screenshot in `SCREENSHOTS`.
+
+The project documentation and presentation outline are both in `DOCS`.
 
 ## Submission note
 

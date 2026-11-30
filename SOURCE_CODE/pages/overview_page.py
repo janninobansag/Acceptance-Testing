@@ -1,3 +1,5 @@
+"""Read order amounts and actions on the checkout overview screen."""
+
 from decimal import Decimal
 import re
 from selenium.webdriver.common.by import By
@@ -5,6 +7,7 @@ from pages.base_page import BasePage
 
 
 class OverviewPage(BasePage):
+    """Check the items, totals, and final checkout buttons."""
     NAMES = (By.CSS_SELECTOR, "[data-test='inventory-item-name']")
     QUANTITIES = (By.CSS_SELECTOR, "[data-test='item-quantity']")
     SUBTOTAL = (By.CSS_SELECTOR, "[data-test='subtotal-label']")
@@ -20,6 +23,7 @@ class OverviewPage(BasePage):
         return [int(element.text) for element in self.driver.find_elements(*self.QUANTITIES)]
 
     def amount(self, locator):
+        # The label includes words such as "Tax:"; extract only the dollar amount.
         match = re.search(r"\$(\d+\.\d{2})", self.text(locator))
         assert match, f"No currency amount in {locator}"
         return Decimal(match.group(1))

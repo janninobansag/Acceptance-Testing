@@ -4,11 +4,11 @@ Use your own words and replace bracketed fields with the results of your final r
 
 ## Slide 1 - Project
 
-Name, year/section, date, and title. Explain that SauceDemo is a practice online store and the project automates its shopping flow.
+Benz Tim, 3rd year, and the project title. Explain that SauceDemo is a practice online store and the project automates its shopping flow.
 
 ## Slide 2 - What was tested
 
-Show the 20-case Excel workbook: login 4, products 5, cart 3, checkout 3, overview 2, order 2, logout 1. Its Evidence tab contains the screenshots. Mention one positive case and one negative case. The guideline asks for 50 automated cases; say clearly that this is a smaller 20-case version if the instructor permits it.
+Show the 20-case CSV: login 4, products 5, cart 3, checkout 3, overview 2, order 2, logout 1. Its Remarks column lists the screenshot paths. Mention one positive case and one negative case. The guideline asks for 50 automated cases; say clearly that this is a smaller 20-case version if the instructor permits it.
 
 ## Slide 3 - How the code works
 
@@ -16,7 +16,7 @@ Show `conftest.py`, one page class, and one test. Explain that the fixture opens
 
 ## Slide 4 - Live demo
 
-From `SOURCE_CODE`, run `python -m pytest tests/test_login.py -v` to show valid and invalid login. Then run `python -m pytest -m regression -v` to show the main shopping flow.
+With the virtual environment active, run `pytest -v` from the project folder. It shows each case's result and updates the HTML report. Highlight the valid and invalid login cases and the shopping flow while the suite runs.
 
 ## Slide 5 - Screenshot evidence
 
