@@ -1,3 +1,5 @@
+"""Browser actions and waits shared by every SauceDemo page class."""
+
 from selenium.common.exceptions import NoSuchElementException, StaleElementReferenceException, TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions as EC
@@ -7,6 +9,7 @@ from config.config import BASE_URL, WAIT_SECONDS
 
 
 class BasePage:
+    """Keep common locators and actions in one place for reuse."""
     MENU = (By.ID, "react-burger-menu-btn")
     LOGOUT = (By.ID, "logout_sidebar_link")
     CART_LINK = (By.CSS_SELECTOR, "[data-test='shopping-cart-link']")
@@ -29,6 +32,7 @@ class BasePage:
         self.clickable(locator).click()
 
     def text(self, locator):
+        """Read visible text, retrying if the page replaces an element."""
         def read_visible_text(driver):
             element = driver.find_element(*locator)
             if not element.is_displayed():
@@ -53,6 +57,7 @@ class BasePage:
         return path in self.driver.current_url
 
     def cart_count(self):
+        """Return zero when the cart badge is absent, as it is for an empty cart."""
         badges = self.driver.find_elements(*self.CART_BADGE)
         return int(badges[0].text) if badges else 0
 

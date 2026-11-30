@@ -1,15 +1,19 @@
+"""Actions and item details on the shopping cart screen."""
+
 from decimal import Decimal
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 
 
 class CartPage(BasePage):
+    """Read cart items and move to the next shopping step."""
     TITLE = (By.XPATH, "//span[@data-test='title']")
     ITEMS = (By.CSS_SELECTOR, "[data-test='inventory-item']")
     CONTINUE = (By.ID, "continue-shopping")
     CHECKOUT = (By.ID, "checkout")
 
     def items(self):
+        # The URL may change before the Cart screen finishes rendering.
         self.wait.until(lambda _: self.text(self.TITLE) == "Your Cart")
         return self.driver.find_elements(*self.ITEMS)
 

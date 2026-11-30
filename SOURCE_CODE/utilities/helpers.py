@@ -1,3 +1,5 @@
+"""Reusable setup steps that bring tests to the page they need."""
+
 from pages.cart_page import CartPage
 from pages.checkout_page import CheckoutPage
 from pages.inventory_page import InventoryPage
@@ -7,6 +9,7 @@ from config.config import PASSWORD, STANDARD_USER
 
 
 def login_standard(driver):
+    """Log in with the public standard user and return the inventory page."""
     page = LoginPage(driver)
     page.open()
     page.login(STANDARD_USER, PASSWORD)
@@ -15,6 +18,7 @@ def login_standard(driver):
 
 
 def cart_with_products(driver, names):
+    """Start with a fresh login, add named items, and open the cart."""
     inventory = login_standard(driver)
     for name in names:
         inventory.add(name)
@@ -26,6 +30,7 @@ def cart_with_products(driver, names):
 
 
 def checkout_information(driver, names=("Sauce Labs Backpack",)):
+    """Bring a test to the customer information form."""
     cart = cart_with_products(driver, names)
     cart.checkout()
     page = CheckoutPage(driver)
@@ -34,6 +39,7 @@ def checkout_information(driver, names=("Sauce Labs Backpack",)):
 
 
 def checkout_overview(driver, names=("Sauce Labs Backpack",)):
+    """Fill valid customer details so a test can inspect the order overview."""
     checkout = checkout_information(driver, names)
     checkout.submit("Alex", "Student", "12345")
     page = OverviewPage(driver)

@@ -1,8 +1,11 @@
+"""Customer information form used during checkout."""
+
 from selenium.webdriver.common.by import By
 from pages.base_page import BasePage
 
 
 class CheckoutPage(BasePage):
+    """Enter customer details and read required-field errors."""
     FIRST_NAME = (By.ID, "first-name")
     LAST_NAME = (By.ID, "last-name")
     POSTAL_CODE = (By.ID, "postal-code")
