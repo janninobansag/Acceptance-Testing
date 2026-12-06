@@ -6,5 +6,5 @@ __pycache__/
 .pytest_cache/
 **/.pytest_cache/
 
-# Earlier exploratory runs; current evidence is in SCREENSHOTS and TEST_REPORTS
-PREVIOUS_RUNS/
+# Earlier exploratory runs; current evidence is in screenshots and reports
+PROJECT_MATERIALS/PREVIOUS_RUNS/
