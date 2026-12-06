@@ -1,30 +1,41 @@
-# SauceDemo automated testing project (20 cases)
+# SauceDemo automated testing project
 
-This student project uses Python, Selenium WebDriver, Pytest, and Page Object Model classes to test [SauceDemo](https://www.saucedemo.com/). The 20 cases cover login, products, cart, checkout, order completion, and logout.
+**Student:** Benz Tim, 3rd year
+
+This student project uses Python, Selenium WebDriver, Pytest, and the Page Object Model to test [SauceDemo](https://www.saucedemo.com/). It has **50 automated cases** across the PDF's six major application modules. All 50 cases are documented in `PROJECT_MATERIALS/TEST_CASES/test_cases.csv`.
 
 ## Run it on Windows
 
-With the virtual environment active, open PowerShell in the project folder or `SOURCE_CODE` and run:
-
-```powershell
-pytest -v
-```
-
-If `.venv` does not exist yet, run these first:
+Open PowerShell in the top-level project folder. On a fresh clone, run these lines one at a time:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -v
 ```
 
-For a run without visible Chrome windows, add `--headless`. Each case opens a fresh browser. `pytest -v` automatically updates `TEST_REPORTS/test_report.html` and saves a screenshot for each passed or failed case in `SCREENSHOTS`. A screenshot is taken after the test checks its result, after the page finishes loading, and after a default 1.2-second visual pause. Use `--screenshot-delay=2` for a longer pause. A failed-case image records the **actual browser state**, even when it differs from the expected result.
+The last line runs all 50 cases. On later runs, use only that line. Add `--headless` if you do not want visible Chrome windows. Pytest updates `reports/test_report.html` automatically and captures a screenshot for each case in `screenshots/`, including failures. Open the HTML file in a browser to inspect detailed results.
 
-The 20 test cases are in `TEST_CASES/test_cases.csv`. Its Remarks column gives the path to each screenshot in `SCREENSHOTS`.
+For step-by-step instructions and troubleshooting, read [the user manual](PROJECT_MATERIALS/DOCUMENTATION/user_manual.md).
 
-The project documentation and presentation outline are both in `DOCS`.
+The [requirements checklist](PROJECT_MATERIALS/DOCUMENTATION/requirements_checklist.md) maps the PDF's code, evidence, documentation, and submission rules to the project files.
 
-## Submission note
+## Project folders
 
-The supplied project guidelines require **at least 50 automated cases** and **at least 40 documented cases**. This 20-case version follows the requested smaller scope and does **not** meet those minimum counts. Ask the instructor whether a smaller project is acceptable before submitting it for grading.
+| Folder | Purpose |
+| --- | --- |
+| `config/` | Site URL, public test accounts, expected prices, and waits |
+| `pages/` | Reusable Page Object classes |
+| `tests/` | 50 Pytest cases grouped by feature |
+| `utilities/` | Shared test setup helpers |
+| `conftest.py` | Browser fixture and screenshot capture |
+| `pytest.ini` and `requirements.txt` | Run settings and Python dependencies |
+| `reports/` | Generated HTML report, XML result, and summary |
+| `screenshots/` | Browser images named by case ID and result |
+| `PROJECT_MATERIALS/` | Documentation, test case CSV, bug log, presentation, previous runs, and submission ZIP |
 
-Replace the name/year/section folder placeholder with your own details, explain the code in your own words, and use only the results from your actual final run. The old 71-case run evidence is stored in `PREVIOUS_RUNS` outside the submission ZIP.
+The project root follows the PDF's recommended automation framework layout. The ZIP in `PROJECT_MATERIALS/` follows the PDF's separate final-deliverables layout: code goes under `SOURCE_CODE/`, while `reports/` and `screenshots/` become `TEST_REPORTS/` and `SCREENSHOTS/`. The ZIP keeps `SECTION` as a placeholder in its required top-level folder name because that class code has not been supplied. Add the correct section before final submission. The PDF also asks for the GitHub repository link.
+
+The assignment's minimums are **50 automated cases** and **40 documented cases**. This project contains and documents 50, meeting those counts. Keep the case CSV and summary aligned with the final run.
+
+**GitHub repository:** https://github.com/janninobansag/Acceptance-Testing
